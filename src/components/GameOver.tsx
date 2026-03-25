@@ -10,40 +10,40 @@ interface GameOverProps {
 }
 
 export function GameOver({ score, highScore, ordersCompleted, onRestart, onHome }: GameOverProps) {
-  const isNewHighScore = score > 0 && score >= highScore;
+  const isNewHigh = score > 0 && score >= highScore;
 
   return (
-    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+    <div className="h-full w-full flex flex-col items-center justify-center py-8 px-6 overflow-hidden text-center">
       <motion.div
-        initial={{ scale: 0, rotate: -15 }}
+        initial={{ scale: 0, rotate: -20 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ type: 'spring', damping: 10 }}
-        className="w-20 h-20 bg-purple-500 rounded-3xl flex items-center justify-center mb-5 shadow-[0_6px_0_0_rgba(0,0,0,0.12)]"
+        className="text-6xl mb-4 select-none"
       >
-        <Trophy size={40} className="text-white" />
+        😅
       </motion.div>
 
-      <h2 className="font-fredoka text-4xl text-slate-900 mb-1">Service Ended!</h2>
-      <p className="text-slate-500 text-sm mb-6">The kitchen closed for the day.</p>
+      <h2 className="font-fredoka text-4xl text-slate-900 mb-1">Kitchen Closed!</h2>
+      <p className="text-slate-500 text-sm mb-6">The hungry customers went home…</p>
 
-      {isNewHighScore && (
+      {isNewHigh && (
         <motion.div
-          animate={{ scale: [1, 1.08, 1] }}
-          transition={{ repeat: Infinity, duration: 1.8 }}
-          className="mb-4 text-[#FF6B6B] font-bold text-lg tracking-widest"
+          animate={{ scale: [1, 1.1, 1] }}
+          transition={{ repeat: Infinity, duration: 1.6 }}
+          className="mb-4 text-orange-500 font-fredoka text-xl"
         >
-          🎉 NEW HIGH SCORE!
+          🎉 New High Score!
         </motion.div>
       )}
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 mb-8 w-full max-w-xs">
-        <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-center">
           <Target className="text-blue-400 mb-1 mx-auto" size={22} />
           <p className="text-[10px] font-bold text-slate-400 uppercase">Orders</p>
           <p className="font-fredoka text-2xl text-slate-800">{ordersCompleted}</p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-center">
           <Trophy className="text-yellow-400 mb-1 mx-auto" size={22} />
           <p className="text-[10px] font-bold text-slate-400 uppercase">Score</p>
           <p className="font-fredoka text-2xl text-slate-800">{score.toLocaleString()}</p>
@@ -53,17 +53,15 @@ export function GameOver({ score, highScore, ordersCompleted, onRestart, onHome 
       <div className="flex flex-col gap-3 w-full max-w-xs">
         <button
           onClick={onRestart}
-          className="btn-cute bg-[#FF6B6B] text-white flex items-center justify-center gap-2 w-full"
+          className="btn-cute bg-[#FF6B6B] text-white flex items-center justify-center gap-2 w-full text-lg"
         >
-          <RefreshCcw size={18} />
-          TRY AGAIN
+          <RefreshCcw size={18} /> TRY AGAIN
         </button>
         <button
           onClick={onHome}
           className="btn-cute bg-white text-slate-600 border border-slate-200 flex items-center justify-center gap-2 w-full"
         >
-          <Home size={18} />
-          MAIN MENU
+          <Home size={18} /> MENU
         </button>
       </div>
     </div>
