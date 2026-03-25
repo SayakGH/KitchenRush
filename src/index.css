@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #FF6B6B;
+    --secondary: #1DD1A1;
+    --accent-yellow: #FECA57;
+    --accent-orange: #FF9F43;
+    --accent-blue: #54A0FF;
+    --accent-purple: #5F27CD;
+    --surface: #FFFFFF;
+    --background: #F0F2F5;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    /* Safe Area */
+    padding: 0;
+  }
+
+  body {
+    @apply bg-background text-slate-800 antialiased;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    /* Prevent text selection during gameplay */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-fredoka tracking-wide;
+  }
+}
+
+@layer components {
+  .game-root {
+    position: fixed;
+    inset: 0;
+    /* Safe area for notched phones */
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Use simple white card instead of backdrop-blur to avoid mobile haziness */
+  .glass-card {
+    @apply bg-white/95 border border-slate-100 rounded-3xl shadow-lg;
+  }
+
+  .btn-cute {
+    @apply px-4 py-3 rounded-2xl font-fredoka text-base transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer;
+    box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .btn-cute:active {
+    box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.12);
+    transform: translateY(2px) scale(0.97);
+  }
+
+  .ingredient-btn {
+    @apply flex flex-col items-center justify-center rounded-2xl bg-white active:scale-90 border-2 border-transparent;
+    box-shadow: 0 3px 0 0 rgba(0, 0, 0, 0.08);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    /* Adaptive size: always 4 per row but grow on bigger screens */
+    width: clamp(60px, 22vw, 80px);
+    height: clamp(60px, 22vw, 80px);
+    gap: 2px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Juicy Animations */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px) rotate(-1.5deg); }
+  40%       { transform: translateX(6px)  rotate(1.5deg); }
+  60%       { transform: translateX(-4px) rotate(-1deg); }
+  80%       { transform: translateX(4px)  rotate(1deg); }
+}
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
