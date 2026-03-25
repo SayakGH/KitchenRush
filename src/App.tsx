@@ -4,23 +4,39 @@ import { MainMenu } from './components/MainMenu';
 import { GameBoard } from './components/GameBoard';
 import { GameOver } from './components/GameOver';
 
+// Decorative floating stars/hearts for the background
+function BgDecorations() {
+  const items = ['⭐','🌸','✨','💖','🍭','🌈','💫','🎀'];
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
+      {items.map((s, i) => (
+        <span
+          key={i}
+          className="absolute text-lg opacity-20 animate-float select-none"
+          style={{
+            left:  `${8 + i * 12}%`,
+            top:   `${10 + (i % 3) * 25}%`,
+            animationDelay: `${i * 0.4}s`,
+            animationDuration: `${3 + i * 0.5}s`,
+          }}
+        >{s}</span>
+      ))}
+    </div>
+  );
+}
+
 function App() {
   const { state, startGame, addIngredient } = useGameLoop();
 
   return (
-    <div className="game-root bg-[#F0F2F5] font-outfit">
-      {/* Subtle background blobs - pointer-events:none, won't affect layout */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute -top-16 -left-16 w-64 h-64 bg-red-200/30 rounded-full blur-3xl" />
-        <div className="absolute -bottom-16 -right-16 w-64 h-64 bg-emerald-200/30 rounded-full blur-3xl" />
-      </div>
-
+    <div className="game-root font-nunito">
+      <BgDecorations />
       <AnimatePresence mode="wait">
         {state.status === 'menu' && (
           <motion.div
             key="menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className="h-full w-full"
           >
